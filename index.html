@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>호구되지 않는 보험 가입법: 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F5F5F5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .pyramid {
+            display: grid;
+            grid-template-rows: repeat(4, 1fr);
+            gap: 4px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%);
+        }
+        .pyramid-level:nth-child(1) { width: 60%; margin: 0 auto; clip-path: polygon(25% 0, 75% 0, 100% 100%, 0% 100%); background-color: #00A6ED; }
+        .pyramid-level:nth-child(2) { width: 80%; margin: 0 auto; clip-path: polygon(18.75% 0, 81.25% 0, 100% 100%, 0% 100%); background-color: #7FB800; }
+        .pyramid-level:nth-child(3) { width: 90%; margin: 0 auto; clip-path: polygon(16.66% 0, 83.33% 0, 100% 100%, 0% 100%); background-color: #FFB400; }
+        .pyramid-level:nth-child(4) { width: 100%; margin: 0 auto; clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%); background-color: #F6511D; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center my-8 md:my-16">
+            <h1 class="text-4xl md:text-6xl font-black text-[#2F2F2F] leading-tight">호구되지 않는 보험 가입법</h1>
+            <p class="text-lg md:text-xl text-gray-600 mt-4">5단계 핵심 전략으로 완성하는 현명한 보험 포트폴리오</p>
+        </header>
+
+        <main>
+            <section id="step1" class="mb-16 md:mb-24">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#00A6ED]">1단계: 보험, '왜' 가입하시나요?</h2>
+                    <p class="mt-2 text-gray-600">가장 중요한 것은 보험 가입의 목표를 명확히 하는 것입니다.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="text-5xl mb-3">🏥</div>
+                        <h3 class="font-bold text-lg mb-2">의료비 대비</h3>
+                        <p class="text-sm text-gray-600">아프거나 다쳤을 때 병원비 걱정 없이 치료에만 집중하기 위해</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="text-5xl mb-3">💼</div>
+                        <h3 class="font-bold text-lg mb-2">소득 공백 방지</h3>
+                        <p class="text-sm text-gray-600">갑작스러운 질병이나 사고로 일을 못할 때의 생활비 확보</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="text-5xl mb-3">👨‍👩‍👧‍👦</div>
+                        <h3 class="font-bold text-lg mb-2">가족 보호</h3>
+                        <p class="text-sm text-gray-600">나의 부재 시 남은 가족의 생활 안정과 자립을 지원하기 위해</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="text-5xl mb-3">🏖️</div>
+                        <h3 class="font-bold text-lg mb-2">노후 준비</h3>
+                        <p class="text-sm text-gray-600">은퇴 후에도 안정적이고 품위 있는 생활을 유지하기 위해</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="step2" class="mb-16 md:mb-24">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#7FB800]">2단계: 보장의 '우선순위' 세우기</h2>
+                    <p class="mt-2 text-gray-600">한정된 예산으로 최대의 효과를! 가장 치명적인 위험부터 대비하세요.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="pyramid">
+                        <div class="pyramid-level">4. 사망보험금</div>
+                        <div class="pyramid-level">3. 수술비 & 후유장해</div>
+                        <div class="pyramid-level">2. 3대 질병 진단비</div>
+                        <div class="pyramid-level">1. 실손의료보험</div>
+                    </div>
+                    <p class="text-center mt-6 text-gray-600">가장 아래쪽의 넓은 기반(실손보험)부터 차근차근 위로 쌓아 올리는 것이 가장 안정적인 보장 구조입니다.</p>
+                </div>
+            </section>
+
+            <section id="step3" class="mb-16 md:mb-24">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#FFB400]">3단계: 나에게 맞는 '형태' 선택하기</h2>
+                    <p class="mt-2 text-gray-600">보험료와 보장 방식을 결정하는 중요한 선택지를 이해해야 합니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-xl text-center mb-4">갱신형 vs 비갱신형</h3>
+                        <p class="text-sm text-center text-gray-600 mb-4">시간에 따른 보험료 변화를 시각적으로 비교해 보세요. 비갱신형은 장기적으로 안정적인 보험료 유지가 가능합니다.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="premiumTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-xl text-center mb-4">순수보장형 vs 만기환급형</h3>
+                        <p class="text-sm text-center text-gray-600 mb-4">보험료의 구성을 살펴보세요. 순수보장형은 저렴한 보험료로 핵심 보장에 집중할 수 있어 효율적입니다.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="protectionTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="step4" class="mb-16 md:mb-24">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#F6511D]">4단계: 감당 가능한 '적정 보험료' 설정하기</h2>
+                    <p class="mt-2 text-gray-600">보험은 마라톤입니다. 무리하지 않고 끝까지 유지하는 것이 중요합니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                    <p class="text-lg text-gray-700">전문가들이 권장하는 적정 보험료 수준은</p>
+                    <p class="text-6xl md:text-8xl font-black text-[#F6511D] my-4">월 소득의 5-8%</p>
+                    <p class="text-sm text-gray-600">개인의 재정 상황에 맞춰 유연하게 조절하는 지혜가 필요합니다.</p>
+                </div>
+            </section>
+
+            <section id="step5" class="mb-16 md:mb-24">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#00A6ED]">5단계: 꼼꼼하게 '비교'하고 '질문'하기</h2>
+                    <p class="mt-2 text-gray-600">아는 만큼 보입니다. 현명한 소비자의 권리를 놓치지 마세요.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                        <div class="text-center p-4 border-2 border-dashed rounded-lg">
+                            <div class="text-4xl mb-2">1️⃣</div>
+                            <h3 class="font-bold">최소 2~3곳 비교</h3>
+                            <p class="text-sm">온라인 비교 사이트 활용</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gray-400 hidden md:block">➡️</div>
+                        <div class="text-2xl font-bold text-gray-400 md:hidden">⬇️</div>
+                        <div class="text-center p-4 border-2 border-dashed rounded-lg">
+                            <div class="text-4xl mb-2">2️⃣</div>
+                            <h3 class="font-bold">이해될 때까지 질문</h3>
+                            <p class="text-sm">보장범위, 면책사항 확인</p>
+                        </div>
+                         <div class="text-2xl font-bold text-gray-400 hidden md:block">➡️</div>
+                        <div class="text-2xl font-bold text-gray-400 md:hidden">⬇️</div>
+                        <div class="text-center p-4 bg-[#00A6ED] text-white rounded-lg shadow-lg">
+                            <div class="text-4xl mb-2">✅</div>
+                            <h3 class="font-bold">현명한 선택</h3>
+                            <p class="text-sm">나에게 꼭 맞는 보험 가입</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="bg-[#2F2F2F] text-white p-8 rounded-xl shadow-xl text-center">
+                 <h2 class="text-3xl font-bold mb-4">핵심 3계명만 기억하세요!</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                     <div class="bg-white/20 p-4 rounded-lg">
+                         <h3 class="text-xl font-bold">1. 목적부터 정하라 (WHY)</h3>
+                     </div>
+                     <div class="bg-white/20 p-4 rounded-lg">
+                         <h3 class="text-xl font-bold">2. 예산 안에서 해결하라 (HOW MUCH)</h3>
+                     </div>
+                     <div class="bg-white/20 p-4 rounded-lg">
+                         <h3 class="text-xl font-bold">3. 중요한 위험부터 막아라 (WHAT)</h3>
+                     </div>
+                 </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center text-gray-500 text-sm mt-12">
+            <p>&copy; 2025 현명한 보험 가이드. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const createPremiumTrendChart = () => {
+            const ctx = document.getElementById('premiumTrendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['20대', '30대', '40대', '50대', '60대', '70대'],
+                    datasets: [{
+                        label: '갱신형 보험료',
+                        data: [1, 1.5, 2.5, 4, 7, 12],
+                        borderColor: '#F6511D',
+                        backgroundColor: 'rgba(246, 81, 29, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                    }, {
+                        label: '비갱신형 보험료',
+                        data: [3, 3, 3, 3, 3, 3],
+                        borderColor: '#00A6ED',
+                        backgroundColor: 'rgba(0, 166, 237, 0.1)',
+                        fill: false,
+                        borderDash: [5, 5],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: (value) => value + '만원' }
+                        }
+                    }
+                }
+            });
+        };
+
+        const createProtectionTypeChart = () => {
+            const ctx = document.getElementById('protectionTypeChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['핵심 보장', '만기 시 환급(저축)'],
+                    datasets: [{
+                        label: '순수보장형',
+                        data: [100, 0],
+                        backgroundColor: ['#7FB800', '#E0E0E0'],
+                    }, {
+                        label: '만기환급형',
+                        data: [60, 40],
+                        backgroundColor: ['#7FB800', '#FFB400'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                generateLabels: (chart) => {
+                                    return [
+                                        { text: '순수보장형 (보장 100%)', fillStyle: '#7FB800', strokeStyle: '#7FB800', fontColor: '#666' },
+                                        { text: '만기환급형 (보장 60% + 저축 40%)', fillStyle: '#FFB400', strokeStyle: '#FFB400', fontColor: '#666' }
+                                    ];
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+        window.onload = () => {
+            createPremiumTrendChart();
+            createProtectionTypeChart();
+        };
+    </script>
+</body>
+</html>
